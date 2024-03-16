@@ -1,7 +1,9 @@
+import HomePage from "./Pages/HomePage/HomePage";
+
 function App() {
   return (
     <div>
-      <h1 className="text-danger">Cosmetics Shop</h1>
+      <HomePage />
     </div>
   );
 }
