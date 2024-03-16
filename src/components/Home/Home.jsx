@@ -8,6 +8,7 @@ import { TiTick } from "react-icons/ti";
 
 import OwlCarousel from "react-owl-carousel";
 import Reivew from "./Reivew";
+import OrderForm from "./OrderForm";
 
 const Home = () => {
   const options = {
@@ -103,6 +104,7 @@ const Home = () => {
               }}
             >
               <h4 className="fw-bold mb-2">আমাদের থেকে নেকলেসটি কেন কিনবেন?</h4>
+              <hr />
               <ul>
                 <li>
                   {" "}
@@ -165,7 +167,13 @@ const Home = () => {
           {/* Customer Review */}
           <div className="mt-4">
             <h4 className="fw-bold mb-4">আমাদের কাস্টমার রিভিউ</h4>
+            <hr />
             <Reivew />
+          </div>
+          <div className="mt-4">
+            <h4 className="fw-bold mb-4">অর্ডার ফর্ম | Order Form</h4>
+            <hr />
+            <OrderForm />
           </div>
         </div>
       </div>

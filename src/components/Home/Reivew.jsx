@@ -215,7 +215,7 @@ const Reivew = () => {
           </p>
         </div>
       </div>
-      <div className="d-flex justify-content-center order-button">
+      <div className="d-flex justify-content-center order-button mt-4">
         <button
           style={{
             backgroundColor: "#701d68",
