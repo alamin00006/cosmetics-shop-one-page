@@ -1,16 +1,63 @@
-import React from "react";
-import { FiPlus } from "react-icons/fi";
-import { HiOutlineMinusSm } from "react-icons/hi";
+import React, { useState } from "react";
+import { MdOutlineClose } from "react-icons/md";
+import { IoMdArrowDropup } from "react-icons/io";
+import { useNavigate } from "react-router-dom";
+import axios from "axios";
+import toast, { Toaster } from "react-hot-toast";
 
-import Pic2 from "../../image/pic2.jpg";
-const OrderForm = () => {
+import LoadingModal from "./LoadingModal";
+const OrderForm = ({ data }) => {
+  const [deliverCharge, setDeliverCharge] = useState(70);
+
+  const [show, setShow] = useState(false);
+
+  const handleShow = () => setShow(true);
+  const handleClose = () => setShow(false);
+  const navigate = useNavigate();
+  const orderSubmit = async (e) => {
+    e.preventDefault();
+    const customerPhone = e.target.customerPhone.value;
+    const orderData = {
+      customerName: e.target.customerName.value,
+      customerPhone: customerPhone,
+      customerAddress: e.target.customerAddress.value,
+      productId: data?.productId,
+      productTitle: data?.productTitle,
+      // productImg: data?.productImg,
+      productPrice: data?.productPrice + Number(deliverCharge),
+      productQuantity: data?.productQuantity,
+    };
+
+    if (
+      customerPhone?.length !== 11 ||
+      customerPhone?.substring(0, 2) !== "01"
+    ) {
+      return toast.error("Sorry! you gave me wrong phone number");
+    }
+
+    try {
+      handleShow();
+      await axios.post(
+        "https://cosmetics-server-single-page.onrender.com/api/order",
+        orderData
+      );
+
+      toast.success("Thanks For Order");
+      handleClose();
+      navigate("/thank-you");
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
   return (
     <div
+      id="orderNow"
       style={{
-        // backgroundColor: "rgb(112, 29, 104)",
+        backgroundColor: "rgb(112, 29, 104)",
         padding: "15px",
         borderRadius: "10px",
-        // color: "white",
+        color: "white",
       }}
     >
       <h5
@@ -23,108 +70,164 @@ const OrderForm = () => {
         বাটনে ক্লিক করুন
       </h5>
 
-      <form>
-        <div className="row">
+      <form onSubmit={orderSubmit}>
+        <div className="row mt-3">
           <div className="col-lg-6 col-md-6 col-sm-12">
-            <label htmlFor="" className="mb-1">
-              আপনার নাম *
-            </label>
-            <br />
-            <input
-              style={{
-                width: "100%",
-                height: "40px",
-                borderRadius: "5px",
-                borderColor: "rgb(255, 153, 0)",
-              }}
-              type="text"
-              name=""
-              id=""
-            />
-          </div>
-          <div className="col-lg-6 col-md-6 col-sm-12">
-            <label htmlFor="" className="mb-1">
-              মোবাইল নাম্বার *{" "}
-            </label>
-            <br />
-            <input
-              style={{
-                width: "100%",
-                height: "40px",
-                borderRadius: "5px",
-                borderColor: "rgb(255, 153, 0)",
-              }}
-              type="text"
-              name=""
-              id=""
-            />
-          </div>
-        </div>
-        <div className="mt-lg-3">
-          <label htmlFor="" className="mb-1">
-            সম্পূর্ণ ঠিকানা *
-          </label>
-          <br />
-          <input
-            style={{
-              width: "100%",
-              height: "40px",
-              borderRadius: "5px",
-              borderColor: "rgb(255, 153, 0)",
-            }}
-            type="text"
-            name=""
-            id=""
-          />
-        </div>
-      </form>
-      <div className="mt-5">
-        <div className="d-flex ">
-          <h5
-            className="py-2"
-            style={{
-              borderBottom: "1px solid #701d68",
-            }}
-          >
-            আপনার প্রডাক্ট
-          </h5>
-        </div>
+            <div>
+              <label htmlFor="" className="mb-1">
+                আপনার নাম *
+              </label>
+              <br />
+              <input
+                className="ps-2"
+                style={{
+                  width: "100%",
+                  height: "40px",
+                  borderRadius: "5px",
+                  borderColor: "rgb(255, 153, 0)",
+                }}
+                type="text"
+                placeholder="আপনার নাম *"
+                name="customerName"
+                id=""
+                required
+              />
+            </div>
+            <div>
+              <label htmlFor="" className="mb-1 mt-2">
+                মোবাইল নাম্বার *{" "}
+              </label>
+              <br />
+              <input
+                className="ps-2"
+                style={{
+                  width: "100%",
+                  height: "40px",
+                  borderRadius: "5px",
+                  borderColor: "rgb(255, 153, 0)",
+                }}
+                type="text"
+                placeholder="মোবাইল নাম্বার *"
+                name="customerPhone"
+                id=""
+                required
+              />
+            </div>
 
-        <div className="d-flex gap-3 mt-3">
-          <div>
-            <img
-              style={{
-                width: "150px",
-                height: "150px",
-                border: "1px solid rgb(198, 198, 198)",
-                borderRadius: "5px",
-              }}
-              src={Pic2}
-              alt=""
-            />
+            <div className="mt-2">
+              <label htmlFor="" className="mb-1">
+                সম্পূর্ণ ঠিকানা *
+              </label>
+              <br />
+              <input
+                className="ps-2"
+                style={{
+                  width: "100%",
+                  height: "40px",
+                  borderRadius: "5px",
+                  borderColor: "rgb(255, 153, 0)",
+                }}
+                type="text"
+                placeholder="সম্পূর্ণ ঠিকানা *"
+                name="customerAddress"
+                id=""
+                required
+              />
+            </div>
           </div>
-          <div className="mt-lg-5">
-            <p>Heart Premium Necklace</p>
-            <div className="d-flex gap-2 ">
-              <HiOutlineMinusSm className="mt-1" />
+          {/* Order Information */}
+          <div className="col-lg-6 col-md-6 col-sm-12 order-information">
+            <h4>Your Order Information</h4>
+            <div className="d-flex justify-content-between mt-3">
+              <p>Product</p>
+              <p>Sub-Total</p>
+            </div>
+            <hr />
+            <div className="d-flex justify-content-between">
+              <p>{data?.productTitle}</p>
+              <p>
+                {" "}
+                {data?.productQuantity}
+                <MdOutlineClose />
+                {data?.productPrice} ৳
+              </p>
+            </div>
+
+            <div className="d-flex justify-content-between">
+              <p>Sub-Total</p>
+              <p> {data?.productPrice} ৳</p>
+            </div>
+            <div className="d-flex justify-content-between">
+              <p>Shipping Cost</p>
               <div>
-                <input
-                  style={{
-                    width: "40px",
-                    height: "25px",
-                  }}
-                  type="text"
-                  name=""
-                  id=""
-                  defaultValue={1}
-                />
-              </div>
+                <div onClick={() => setDeliverCharge(70)}>
+                  <input defaultChecked type="radio" name="charge" id="" />
 
-              <FiPlus className="mt-1" />
+                  <span className="ms-3">ঢাকা সিটিতে 70 ৳ </span>
+                </div>
+
+                <div onClick={() => setDeliverCharge(130)} className="my-2 ">
+                  <input type="radio" name="charge" id="" />
+                  <span className="ms-2">সিটির বাহিরে 130 ৳</span>
+                </div>
+              </div>
+            </div>
+            <hr />
+            <div className="d-flex justify-content-between mt-3">
+              <p>Total Amount</p>
+              <p>{data?.productPrice + Number(deliverCharge)} ৳</p>
+            </div>
+            <div
+              style={{
+                backgroundColor: "white",
+                color: "black",
+                padding: "10px",
+                position: "relative",
+              }}
+            >
+              <p>Cash On Delivery</p>
+              <IoMdArrowDropup
+                style={{
+                  color: "#f3efef",
+                  width: "50px",
+                  height: "50px",
+                  position: "absolute",
+                  top: "20px",
+                  left: "30px",
+                }}
+              />
+
+              <p
+                style={{
+                  backgroundColor: "#f3efef",
+                  color: "black",
+                  padding: "10px",
+                }}
+              >
+                Pay with cash upon delivery.
+              </p>
             </div>
           </div>
         </div>
-      </div>
+        <div className="d-flex justify-content-center order-confirm-button my-4">
+          <button
+            style={{
+              backgroundColor: "rgb(255, 153, 0)",
+              border: "none",
+              padding: "10px 25px",
+              fontSize: "20px",
+              fontWeight: "700",
+              color: "white",
+              borderRadius: "5px",
+            }}
+          >
+            অর্ডার কনফার্ম করুন {data?.productPrice + Number(deliverCharge)} ৳
+          </button>
+        </div>
+      </form>
+
+      <LoadingModal show={show} setShow={setShow} />
+      <Toaster position="top-center" reverseOrder={false} />
     </div>
   );
 };
