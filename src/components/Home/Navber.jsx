@@ -12,8 +12,8 @@ const Navber = () => {
       <div
         className="py-3 d-flex justify-content-center mt-3"
         style={{
-          backgroundColor: "#701d68",
-          color: "white",
+          backgroundColor: "yellow",
+          color: "black",
         }}
       >
         <h4 className="px-3">
