@@ -1,14 +1,16 @@
 import React from "react";
 import { IoCallOutline } from "react-icons/io5";
+import { FaSquareFacebook } from "react-icons/fa6";
+import { Link } from "react-router-dom";
 
 const Footer = () => {
   return (
     <div
       className="text-center mt-4"
       style={{
-        backgroundColor: "#701d68",
+        backgroundColor: "yellow",
         padding: "25px 0",
-        color: "white",
+        color: "black",
       }}
     >
       <h4>যে কোন প্রয়োজনে কল করুন</h4>
@@ -20,9 +22,26 @@ const Footer = () => {
             fontSize: "20px",
           }}
         >
-          01749718743
+          01887136715
         </p>
       </div>
+      <Link
+        to="https://www.facebook.com/NigarFashionWorld"
+        style={{
+          textDecoration: "none",
+          color: "black",
+        }}
+        target="_blank"
+      >
+        <p>
+          {" "}
+          Our Facebook Page
+          <FaSquareFacebook
+            className="ms-2"
+            style={{ width: "24px", height: "24px" }}
+          />
+        </p>
+      </Link>
     </div>
   );
 };

@@ -1,6 +1,7 @@
 body {
   font-family: "Rubik", sans-serif !important;
 }
+
 .owl-prev {
   position: absolute;
   top: 50%;
@@ -40,16 +41,17 @@ body {
   color: #fff; /* Change text color on hover */
 }
 .product-crousel img {
-  height: 315px !important;
+  width: 100% !important;
+  height: 500px !important;
   border: 1px solid rgb(198, 198, 198);
   padding: 5px;
   border-radius: 20px;
 }
 .order-button button:hover {
-  background-color: rgb(255, 153, 0) !important;
+  background-color: rgb(255, 208, 0) !important;
 }
 .order-confirm-button button:hover {
-  background-color: rgba(255, 153, 0, 0.776) !important;
+  background-color: rgba(0, 128, 0, 0.848) !important;
 }
 .home_page ul li {
   list-style: none;
@@ -67,9 +69,15 @@ input[type="radio"] {
 }
 @media only screen and (max-width: 600px) {
   .product-price {
-    width: 100px;
+    width: 60px;
   }
   .order-information {
     margin-top: 15px !important;
+  }
+  .video {
+    height: 315px !important;
+  }
+  .product-crousel img {
+    height: 315px !important;
   }
 }

@@ -3,7 +3,7 @@ import { FiPlus } from "react-icons/fi";
 import { HiOutlineMinusSm } from "react-icons/hi";
 import { MdOutlineClose } from "react-icons/md";
 
-import Pic2 from "../../image/pic2.jpg";
+import Pic4 from "../../image/pic4.jpg";
 import { Table } from "react-bootstrap";
 import OrderForm from "./OrderForm";
 
@@ -13,18 +13,14 @@ const Product = () => {
     {
       productId: 1,
       productTitle: "Premium Necklace",
-      productImg: Pic2,
+      productImg: Pic4,
       productPrice: Number(productQuantity) * 500,
       productQuantity: productQuantity,
     },
   ];
 
-  //   useEffect(() => {
-  //     localStorage.setItem("product", JSON.stringify(products[0]));
-  //   }, []);
-
   return (
-    <div className="mt-5">
+    <div className="mt-3">
       <div className="d-flex ">
         <h5
           className="py-2 fw-bold"

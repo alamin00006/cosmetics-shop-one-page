@@ -1,10 +1,13 @@
 import React from "react";
-import logo from "../../image/cosmetics-logo.png";
+import logo from "../../image/pic3.png";
+import { Link } from "react-router-dom";
 const Navber = () => {
   return (
     <div className="home_page">
       <div className="d-flex justify-content-center mt-2">
-        <img src={logo} style={{ width: "100px", height: "100px" }} alt="" />
+        <Link to="https://www.facebook.com/NigarFashionWorld" target="_blank">
+          <img src={logo} style={{ width: "100px", height: "100px" }} alt="" />
+        </Link>
       </div>
       <div
         className="py-3 d-flex justify-content-center mt-3"

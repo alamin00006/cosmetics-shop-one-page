@@ -2,7 +2,8 @@ import React from "react";
 
 import Pic1 from "../../image/pic1.jpg";
 import Pic2 from "../../image/pic2.jpg";
-import Pic3 from "../../image/pic3.jpg";
+
+import Pic4 from "../../image/pic4.jpg";
 import "./Home.css";
 import { TiTick } from "react-icons/ti";
 
@@ -10,7 +11,6 @@ import OwlCarousel from "react-owl-carousel";
 import Reivew from "./Reivew";
 
 import Product from "./Product";
-import Footer from "./Footer";
 
 const Home = () => {
   const options = {
@@ -42,8 +42,9 @@ const Home = () => {
           <div className="row">
             <div className="col-lg-6 col-md-6 col-sm-12">
               <iframe
-                style={{ borderRadius: "20px", width: "100%", height: "315px" }}
-                src="https://www.youtube.com/embed/lnTWVAyMHg0?si=FjRd29uogoCBByHD"
+                style={{ borderRadius: "20px", width: "100%", height: "500px" }}
+                className="video"
+                src="https://www.youtube.com/embed/oJ7eUPwHp2U"
                 title="YouTube video player"
                 frameborder="0"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
@@ -53,15 +54,15 @@ const Home = () => {
             <div className="col-lg-6 col-md-6 col-sm-12 product-crousel ">
               <OwlCarousel {...options} className="all-crousel">
                 <div>
-                  <img style={{ width: "100%" }} src={Pic1} alt="" />
+                  <img src={Pic1} alt="" />
                 </div>
 
                 <div>
-                  <img style={{ width: "100%" }} src={Pic2} alt="" />
+                  <img src={Pic2} alt="" />
                 </div>
 
                 <div>
-                  <img style={{ width: "100%" }} src={Pic3} alt="" />
+                  <img src={Pic4} alt="" />
                 </div>
               </OwlCarousel>
             </div>
@@ -70,12 +71,12 @@ const Home = () => {
             <a href="#orderNow">
               <button
                 style={{
-                  backgroundColor: "#701d68",
+                  backgroundColor: "yellow",
                   border: "none",
                   padding: "5px 25px",
                   fontSize: "20px",
                   fontWeight: "700",
-                  color: "white",
+                  color: "black",
                   borderRadius: "5px",
                 }}
               >
@@ -83,14 +84,13 @@ const Home = () => {
               </button>
             </a>
           </div>
-          <div className="row mt-4 ">
-            <div className="col-lg-6 col-md-6 col-sm-12 product-crousel">
+          <div className="d-flex justify-content-center mt-4 ">
+            {/* <div className="col-lg-6 col-md-6 col-sm-12 product-crousel">
               <img src={Pic1} style={{ width: "100%" }} alt="" />
-            </div>
+            </div> */}
             <div
-              className="col-lg-6 col-md-6 col-sm-12 "
               style={{
-                marginTop: "60px",
+                marginTop: "20px",
               }}
             >
               <h4 className="fw-bold mb-2">আমাদের থেকে নেকলেসটি কেন কিনবেন?</h4>

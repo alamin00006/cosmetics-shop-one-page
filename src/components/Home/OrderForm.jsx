@@ -54,10 +54,10 @@ const OrderForm = ({ data }) => {
     <div
       id="orderNow"
       style={{
-        backgroundColor: "rgb(112, 29, 104)",
+        backgroundColor: "yellow",
         padding: "15px",
         borderRadius: "10px",
-        color: "white",
+        color: "black",
       }}
     >
       <h5
@@ -212,7 +212,7 @@ const OrderForm = ({ data }) => {
         <div className="d-flex justify-content-center order-confirm-button my-4">
           <button
             style={{
-              backgroundColor: "rgb(255, 153, 0)",
+              backgroundColor: "green",
               border: "none",
               padding: "10px 25px",
               fontSize: "20px",
