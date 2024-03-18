@@ -22,9 +22,9 @@ body {
 
 .owl-prev,
 .owl-next {
-  background-color: #701d68 !important;
+  background-color: yellow !important;
 
-  color: #ffffff !important; /* Set text color */
+  color: #000000 !important; /* Set text color */
   font-size: 35px !important; /* Adjust font size as needed */
   width: 25px !important;
 
@@ -35,10 +35,10 @@ body {
 .owl-next:hover {
   background-color: rgb(
     255,
-    153,
+    213,
     0
   ) !important; /* Change background color on hover */
-  color: #fff; /* Change text color on hover */
+  /* Change text color on hover */
 }
 .product-crousel img {
   width: 100% !important;
