@@ -40,9 +40,11 @@ body {
   ) !important; /* Change background color on hover */
   /* Change text color on hover */
 }
+
 .product-crousel img {
-  width: 100% !important;
-  height: 500px !important;
+  width: 100%;
+  height: 500px;
+  object-fit: cover;
   border: 1px solid rgb(198, 198, 198);
   padding: 5px;
   border-radius: 20px;
@@ -72,6 +74,9 @@ input[type="radio"] {
     width: 60px;
   }
   .order-information {
+    margin-top: 15px !important;
+  }
+  .product-crousel {
     margin-top: 15px !important;
   }
   .video {
