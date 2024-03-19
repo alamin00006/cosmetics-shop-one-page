@@ -14,6 +14,7 @@ const OrderForm = ({ data }) => {
   const handleShow = () => setShow(true);
   const handleClose = () => setShow(false);
   const navigate = useNavigate();
+
   const orderSubmit = async (e) => {
     e.preventDefault();
     const customerPhone = e.target.customerPhone.value;
@@ -27,7 +28,7 @@ const OrderForm = ({ data }) => {
       productPrice: data?.productPrice + Number(deliverCharge),
       productQuantity: data?.productQuantity,
     };
-
+    console.log(orderData);
     if (
       customerPhone?.length !== 11 ||
       customerPhone?.substring(0, 2) !== "01"
