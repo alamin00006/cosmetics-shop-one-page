@@ -7,7 +7,7 @@ import Pic4 from "../../image/pic4.jpg";
 import "./Home.css";
 import { TiTick } from "react-icons/ti";
 
-import OwlCarousel from "react-owl-carousel";
+// import OwlCarousel from "react-owl-carousel";
 import Reivew from "./Reivew";
 
 import Product from "./Product";
