@@ -13,28 +13,28 @@ import Reivew from "./Reivew";
 import Product from "./Product";
 
 const Home = () => {
-  const options = {
-    // navText: ['<',   '>'],
-    className: "owl-theme",
-    loop: true,
-    // marginLeft: 30,
-    nav: true,
-    dots: false,
-    responsive: {
-      0: {
-        items: 1,
-      },
-      400: {
-        items: 1,
-      },
-      600: {
-        items: 3,
-      },
-      1000: {
-        items: 1,
-      },
-    },
-  };
+  // const options = {
+  //   // navText: ['<',   '>'],
+  //   className: "owl-theme",
+  //   loop: true,
+  //   // marginLeft: 30,
+  //   nav: true,
+  //   dots: false,
+  //   responsive: {
+  //     0: {
+  //       items: 1,
+  //     },
+  //     400: {
+  //       items: 1,
+  //     },
+  //     600: {
+  //       items: 3,
+  //     },
+  //     1000: {
+  //       items: 1,
+  //     },
+  //   },
+  // };
   return (
     <div className="home_page">
       <div>
@@ -52,7 +52,7 @@ const Home = () => {
               ></iframe>
             </div>
             <div className="col-lg-6 col-md-6 col-sm-12 product-crousel ">
-              <OwlCarousel {...options} className="all-crousel">
+              {/* <OwlCarousel  className="all-crousel">
                 <div>
                   <img src={Pic1} alt="" />
                 </div>
@@ -64,7 +64,7 @@ const Home = () => {
                 <div>
                   <img src={Pic4} alt="" />
                 </div>
-              </OwlCarousel>
+              </OwlCarousel> */}
             </div>
           </div>
           <div className="d-flex justify-content-center order-button">
