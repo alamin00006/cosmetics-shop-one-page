@@ -11,6 +11,7 @@ import { TiTick } from "react-icons/ti";
 import Reivew from "./Reivew";
 
 import Product from "./Product";
+import Slider from "react-slick";
 
 const Home = () => {
   // const options = {
@@ -35,6 +36,15 @@ const Home = () => {
   //     },
   //   },
   // };
+
+  var settings = {
+    dots: false,
+    infinite: true,
+    speed: 500,
+    slidesToShow: 1,
+    slidesToScroll: 1,
+    arrow: true,
+  };
   return (
     <div className="home_page">
       <div>
@@ -65,6 +75,19 @@ const Home = () => {
                   <img src={Pic4} alt="" />
                 </div>
               </OwlCarousel> */}
+              <Slider {...settings}>
+                <div>
+                  <img src={Pic1} alt="" />
+                </div>
+
+                <div>
+                  <img src={Pic2} alt="" />
+                </div>
+
+                <div>
+                  <img src={Pic4} alt="" />
+                </div>
+              </Slider>
             </div>
           </div>
           <div className="d-flex justify-content-center order-button">
