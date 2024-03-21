@@ -3,7 +3,7 @@ import { FiPlus } from "react-icons/fi";
 import { HiOutlineMinusSm } from "react-icons/hi";
 import { MdOutlineClose } from "react-icons/md";
 
-import Pic4 from "../../image/pic4.jpg";
+import Pic4 from "../../image/pic4.webp";
 import { Table } from "react-bootstrap";
 import OrderForm from "./OrderForm";
 
@@ -50,7 +50,7 @@ const Product = () => {
                     style={{
                       width: "80px",
                       height: "80px",
-                      border: "1px solid rgb(198, 198, 198)",
+                      // border: "1px solid rgb(198, 198, 198)",
                       borderRadius: "5px",
                       objectFit: "contain",
                     }}

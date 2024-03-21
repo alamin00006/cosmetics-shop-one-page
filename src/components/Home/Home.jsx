@@ -1,9 +1,9 @@
 import React from "react";
 
-import Pic1 from "../../image/pic1.jpg";
-import Pic2 from "../../image/pic2.jpg";
+import Pic1 from "../../image/pic1.webp";
+import Pic2 from "../../image/pic2.webp";
 
-import Pic4 from "../../image/pic4.jpg";
+import Pic4 from "../../image/pic4.webp";
 import "./Home.css";
 import { TiTick } from "react-icons/ti";
 
