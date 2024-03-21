@@ -52,6 +52,7 @@ const Product = () => {
                       height: "80px",
                       border: "1px solid rgb(198, 198, 198)",
                       borderRadius: "5px",
+                      objectFit: "contain",
                     }}
                     src={data?.productImg}
                     alt=""

@@ -12,7 +12,7 @@ const OrderForm = ({ data }) => {
   const [show, setShow] = useState(false);
 
   const handleShow = () => setShow(true);
-  const handleClose = () => setShow(false);
+  // const handleClose = () => setShow(false);
   const navigate = useNavigate();
 
   const orderSubmit = async (e) => {
@@ -44,7 +44,7 @@ const OrderForm = ({ data }) => {
       );
 
       toast.success("Thanks For Order");
-      handleClose();
+      // handleClose();
       navigate("/thank-you");
     } catch (error) {
       console.log(error);
@@ -227,7 +227,7 @@ const OrderForm = ({ data }) => {
         </div>
       </form>
 
-      <LoadingModal show={show} setShow={setShow} />
+      {/* <LoadingModal show={show} setShow={setShow} /> */}
       <Toaster position="top-center" reverseOrder={false} />
     </div>
   );

@@ -40,20 +40,24 @@ body {
   ) !important; /* Change background color on hover */
   /* Change text color on hover */
 }
-
-.product-crousel img {
-  width: 100%;
+/* .product-crousel {
+  width: 500px;
   height: 500px;
-  object-fit: cover;
+  position: relative;
+} */
+.product-crousel img {
+  width: 100% !important;
+  height: 500px;
+  object-fit: contain;
   border: 1px solid rgb(198, 198, 198);
-  padding: 5px;
+
   border-radius: 20px;
 }
 .order-button button:hover {
   background-color: rgb(255, 208, 0) !important;
 }
 .order-confirm-button button:hover {
-  background-color: rgba(0, 128, 0, 0.848) !important;
+  background-color: rgba(4, 5, 4, 0.848) !important;
 }
 .home_page ul li {
   list-style: none;
@@ -68,6 +72,9 @@ input[type="radio"] {
 .modal-content {
   background-color: transparent !important;
   text-align: center !important;
+}
+.order-button {
+  margin-top: 10px;
 }
 @media only screen and (max-width: 600px) {
   .product-price {

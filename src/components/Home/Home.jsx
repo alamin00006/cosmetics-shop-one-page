@@ -37,7 +37,7 @@ const Home = () => {
   //   },
   // };
 
-  var settings = {
+  const settings = {
     dots: false,
     infinite: true,
     speed: 500,
@@ -76,17 +76,11 @@ const Home = () => {
                 </div>
               </OwlCarousel> */}
               <Slider {...settings}>
-                <div>
-                  <img src={Pic1} alt="" />
-                </div>
+                <img src={Pic1} alt="" />
 
-                <div>
-                  <img src={Pic2} alt="" />
-                </div>
+                <img src={Pic2} alt="" />
 
-                <div>
-                  <img src={Pic4} alt="" />
-                </div>
+                <img src={Pic4} alt="" />
               </Slider>
             </div>
           </div>
