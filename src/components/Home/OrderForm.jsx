@@ -39,7 +39,7 @@ const OrderForm = ({ data }) => {
     try {
       handleShow();
       await axios.post(
-        "https://cosmetics-server-single-page.onrender.com/api/order",
+        "https://api.nigarfashionword.shop/api/order",
         orderData
       );
 
